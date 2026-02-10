@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Lab Dashboard</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="app" id="app">
+		<aside class="sidebar" id="sidebar">
+			<div class="brand">
+				<button id="sidebarToggle" class="hamburger" aria-label="Toggle sidebar">☰</button>
+				<div class="logo">MyDash</div>
+			</div>
+			<nav class="menu" id="menu">
+				<a class="menu-item active" data-key="dashboard"><span class="label">Dashboard</span></a>
+				<a class="menu-item" data-key="users"><span class="label">Users</span></a>
+				<a class="menu-item" data-key="orders"><span class="label">Orders</span></a>
+				<a class="menu-item" data-key="products"><span class="label">Products</span></a>
+				<a class="menu-item" data-key="settings"><span class="label">Settings</span></a>
+			</nav>
+			<div class="sidebar-footer">
+				<button id="themeToggle" class="btn">Toggle Theme</button>
+			</div>
+		</aside>
+
+		<div class="main">
+			<header class="topbar">
+				<div class="topbar-left">
+					<input id="search" class="search" placeholder="Search table..." />
+				</div>
+				<div class="topbar-right">
+					<div class="notif" title="Notifications">
+						🔔 <span id="notifBadge" class="badge">3</span>
+					</div>				<div class="active-menu">
+					<span id="activeMenuLabel">Dashboard</span>
+				</div>					<div class="profile">
+						<img src="IMG_6801.jpg" alt="Profile" class="avatar">
+						<div class="name">Panot</div>
+					</div>
+				</div>
+			</header>
+
+			<!-- Dashboard Page -->
+			<section id="dashboardPage" class="page active">
+				<div class="content">
+					<div class="kpis">
+						<div class="kpi" id="kpiRevenue">
+							<div class="kpi-title">Revenue</div>
+							<div class="kpi-value">$<span>12,340</span></div>
+						</div>
+						<div class="kpi" id="kpiOrders">
+							<div class="kpi-title">Orders</div>
+							<div class="kpi-value"><span>345</span></div>
+						</div>
+						<div class="kpi" id="kpiUsers">
+							<div class="kpi-title">Users</div>
+							<div class="kpi-value"><span>1,230</span></div>
+						</div>
+						<div class="kpi" id="kpiConversion">
+							<div class="kpi-title">Conversion</div>
+							<div class="kpi-value"><span>3.2%</span></div>
+						</div>
+					</div>
+
+					<div class="panels">
+						<div class="panel chart-panel">
+							<div class="panel-header">
+								<h3>Sales Chart</h3>
+								<div class="panel-actions">
+									<button id="refreshKpis" class="btn">Refresh</button>
+								</div>
+							</div>
+							<div id="salesChart" class="bars"></div>
+						</div>
+
+						<div class="panel activity-panel">
+							<div class="panel-header"><h3>Recent Activity</h3></div>
+							<ul id="activityList" class="activity-list">
+								<li>New user signed up — Alice</li>
+								<li>Order #1024 placed — $240</li>
+								<li>Product 'Shoe' back in stock</li>
+								<li>Payment failed — Order #1019</li>
+								<li>Admin updated pricing</li>
+							</ul>
+						</div>
+					</div>
+
+					<div class="panel table-panel">
+						<div class="panel-header">
+							<h3>Recent Orders</h3>
+							<div class="panel-actions">
+								<button id="sortAmount" class="btn">Sort Amount ⇅</button>
+							</div>
+						</div>
+						<div class="table-wrap">
+							<table id="dataTable">
+								<thead>
+									<tr>
+										<th>Order</th>
+										<th>Customer</th>
+										<th>Date</th>
+										<th>Amount</th>
+										<th>Status</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>#1030</td><td>Alice</td><td>2026-02-01</td><td data-value="120">$120</td><td>Paid</td>
+									</tr>
+									<tr>
+										<td>#1029</td><td>Bob</td><td>2026-02-03</td><td data-value="54">$54</td><td>Pending</td>
+									</tr>
+									<tr>
+										<td>#1028</td><td>Charlie</td><td>2026-01-30</td><td data-value="299">$299</td><td>Shipped</td>
+									</tr>
+									<tr>
+										<td>#1027</td><td>Denise</td><td>2026-01-25</td><td data-value="19">$19</td><td>Cancelled</td>
+									</tr>
+									<tr>
+										<td>#1026</td><td>Eva</td><td>2026-02-05</td><td data-value="420">$420</td><td>Paid</td>
+									</tr>
+									<tr>
+										<td>#1025</td><td>Frank</td><td>2026-02-06</td><td data-value="75">$75</td><td>Shipped</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+				</div>
+			</section>
+
+			<!-- Users Page -->
+			<section id="usersPage" class="page">
+				<div class="content">
+					<div class="page-header">
+						<h1>Users Management</h1>
+						<button id="addUserBtn" class="btn">+ Add User</button>
+					</div>
+
+					<div class="panel table-panel">
+						<div class="panel-header">
+							<h3>All Users</h3>
+							<div class="panel-actions">
+								<button id="filterUserStatus" class="btn">Filter Status ⇅</button>
+							</div>
+						</div>
+						<div class="table-wrap">
+							<table id="usersTable">
+								<thead>
+									<tr>
+										<th>ID</th>
+										<th>Name</th>
+										<th>Email</th>
+										<th>Status</th>
+										<th>Join Date</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>001</td><td>Alice Johnson</td><td>alice@example.com</td><td><span class="status active">Active</span></td><td>2025-11-15</td><td><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-danger">Delete</button></td>
+									</tr>
+									<tr>
+										<td>002</td><td>Bob Smith</td><td>bob@example.com</td><td><span class="status active">Active</span></td><td>2025-12-01</td><td><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-danger">Delete</button></td>
+									</tr>
+									<tr>
+										<td>003</td><td>Charlie Brown</td><td>charlie@example.com</td><td><span class="status inactive">Inactive</span></td><td>2025-10-20</td><td><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-danger">Delete</button></td>
+									</tr>
+									<tr>
+										<td>004</td><td>Denise Clark</td><td>denise@example.com</td><td><span class="status active">Active</span></td><td>2026-01-10</td><td><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-danger">Delete</button></td>
+									</tr>
+									<tr>
+										<td>005</td><td>Eva Martinez</td><td>eva@example.com</td><td><span class="status active">Active</span></td><td>2026-01-25</td><td><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-danger">Delete</button></td>
+									</tr>
+									<tr>
+										<td>006</td><td>Frank Wilson</td><td>frank@example.com</td><td><span class="status pending">Pending</span></td><td>2026-02-05</td><td><button class="btn btn-sm">Edit</button><button class="btn btn-sm btn-danger">Delete</button></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Orders Page -->
+			<section id="ordersPage" class="page">
+				<div class="content">
+					<div class="page-header">
+						<h1>Orders Management</h1>
+						<button id="newOrderBtn" class="btn">+ New Order</button>
+					</div>
+
+					<div class="panel table-panel">
+						<div class="panel-header">
+							<h3>All Orders</h3>
+							<div class="panel-actions">
+								<button id="filterOrderStatus" class="btn">Filter Status ⇅</button>
+								<button id="sortOrderAmount" class="btn">Sort Amount ⇅</button>
+							</div>
+						</div>
+						<div class="table-wrap">
+							<table id="ordersTable">
+								<thead>
+									<tr>
+										<th>Order ID</th>
+										<th>Customer</th>
+										<th>Product</th>
+										<th>Quantity</th>
+										<th>Amount</th>
+										<th>Date</th>
+										<th>Status</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>#ORD001</td><td>Alice Johnson</td><td>T-Shirt</td><td>2</td><td data-value="40">$40</td><td>2026-02-01</td><td><span class="status-order paid">Paid</span></td><td><button class="btn btn-sm">View</button><button class="btn btn-sm btn-danger">Cancel</button></td>
+									</tr>
+									<tr>
+										<td>#ORD002</td><td>Bob Smith</td><td>Pants</td><td>1</td><td data-value="65">$65</td><td>2026-02-02</td><td><span class="status-order shipped">Shipped</span></td><td><button class="btn btn-sm">View</button><button class="btn btn-sm btn-danger">Cancel</button></td>
+									</tr>
+									<tr>
+										<td>#ORD003</td><td>Charlie Brown</td><td>Shoes</td><td>3</td><td data-value="180">$180</td><td>2026-02-03</td><td><span class="status-order pending">Pending</span></td><td><button class="btn btn-sm">View</button><button class="btn btn-sm btn-danger">Cancel</button></td>
+									</tr>
+									<tr>
+										<td>#ORD004</td><td>Denise Clark</td><td>Jacket</td><td>1</td><td data-value="95">$95</td><td>2026-02-04</td><td><span class="status-order paid">Paid</span></td><td><button class="btn btn-sm">View</button><button class="btn btn-sm btn-danger">Cancel</button></td>
+									</tr>
+									<tr>
+										<td>#ORD005</td><td>Eva Martinez</td><td>Dress</td><td>2</td><td data-value="120">$120</td><td>2026-02-05</td><td><span class="status-order shipped">Shipped</span></td><td><button class="btn btn-sm">View</button><button class="btn btn-sm btn-danger">Cancel</button></td>
+									</tr>
+									<tr>
+										<td>#ORD006</td><td>Frank Wilson</td><td>Hat</td><td>5</td><td data-value="75">$75</td><td>2026-02-06</td><td><span class="status-order cancelled">Cancelled</span></td><td><button class="btn btn-sm">View</button><button class="btn btn-sm btn-danger">Cancel</button></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Settings Page -->
+			<section id="settingsPage" class="page">
+				<div class="content">
+					<div class="page-header">
+						<h1>Settings</h1>
+					</div>
+
+					<div class="settings-container">
+						<!-- Account Settings -->
+						<div class="panel settings-panel">
+							<div class="panel-header">
+								<h3>Account Settings</h3>
+							</div>
+							<div class="settings-group">
+								<label class="setting-item">
+									<div class="setting-label">
+										<div class="setting-title">Full Name</div>
+										<div class="setting-desc">Update your display name</div>
+									</div>
+									<input type="text" class="setting-input" value="Panot User" />
+								</label>
+								<label class="setting-item">
+									<div class="setting-label">
+										<div class="setting-title">Email Address</div>
+										<div class="setting-desc">Your account email</div>
+									</div>
+									<input type="email" class="setting-input" value="panot@example.com" />
+								</label>
+								<label class="setting-item">
+									<div class="setting-label">
+										<div class="setting-title">Phone Number</div>
+										<div class="setting-desc">Contact phone number</div>
+									</div>
+									<input type="tel" class="setting-input" value="+1-234-567-8900" />
+								</label>
+							</div>
+						</div>
+
+						<!-- Display Settings -->
+						<div class="panel settings-panel">
+							<div class="panel-header">
+								<h3>Display Settings</h3>
+							</div>
+							<div class="settings-group">
+								<label class="setting-item">
+									<div class="setting-label">
+										<div class="setting-title">Theme Mode</div>
+										<div class="setting-desc">Choose between light and dark mode</div>
+									</div>
+									<select class="setting-select">
+										<option>Light</option>
+										<option>Dark</option>
+										<option>Auto</option>
+									</select>
+								</label>
+								<label class="setting-item">
+									<div class="setting-label">
+										<div class="setting-title">Sidebar Position</div>
+										<div class="setting-desc">Position of navigation sidebar</div>
+									</div>
+									<select class="setting-select">
+										<option>Left (Collapsible)</option>
+										<option>Fixed</option>
+										<option>Hidden</option>
+									</select>
+								</label>
+								<label class="setting-item">
+									<div class="setting-label">
+										<div class="setting-title">Font Size</div>
+										<div class="setting-desc">Adjust text size</div>
+									</div>
+									<select class="setting-select">
+										<option>Small</option>
+										<option selected>Normal</option>
+										<option>Large</option>
+									</select>
+								</label>
+							</div>
+						</div>
+
+						<!-- Notification Settings -->
+						<div class="panel settings-panel">
+							<div class="panel-header">
+								<h3>Notification Settings</h3>
+							</div>
+							<div class="settings-group">
+								<label class="setting-toggle">
+									<div class="setting-label">
+										<div class="setting-title">Email Notifications</div>
+										<div class="setting-desc">Receive updates via email</div>
+									</div>
+									<input type="checkbox" class="toggle-switch" checked />
+									<span class="toggle-slider"></span>
+								</label>
+								<label class="setting-toggle">
+									<div class="setting-label">
+										<div class="setting-title">Push Notifications</div>
+										<div class="setting-desc">Receive browser notifications</div>
+									</div>
+									<input type="checkbox" class="toggle-switch" checked />
+									<span class="toggle-slider"></span>
+								</label>
+								<label class="setting-toggle">
+									<div class="setting-label">
+										<div class="setting-title">SMS Alerts</div>
+										<div class="setting-desc">Receive important alerts via SMS</div>
+									</div>
+									<input type="checkbox" class="toggle-switch" />
+									<span class="toggle-slider"></span>
+								</label>
+								<label class="setting-toggle">
+									<div class="setting-label">
+										<div class="setting-title">Weekly Reports</div>
+										<div class="setting-desc">Get performance reports weekly</div>
+									</div>
+									<input type="checkbox" class="toggle-switch" checked />
+									<span class="toggle-slider"></span>
+								</label>
+							</div>
+						</div>
+
+						<!-- Privacy & Security -->
+						<div class="panel settings-panel">
+							<div class="panel-header">
+								<h3>Privacy & Security</h3>
+							</div>
+							<div class="settings-group">
+								<label class="setting-toggle">
+									<div class="setting-label">
+										<div class="setting-title">Two-Factor Authentication</div>
+										<div class="setting-desc">Enhance account security</div>
+									</div>
+									<input type="checkbox" class="toggle-switch" />
+									<span class="toggle-slider"></span>
+								</label>
+								<label class="setting-toggle">
+									<div class="setting-label">
+										<div class="setting-title">Session Timeout</div>
+										<div class="setting-desc">Auto logout after inactivity</div>
+									</div>
+									<input type="checkbox" class="toggle-switch" checked />
+									<span class="toggle-slider"></span>
+								</label>
+								<div class="setting-item-button">
+									<div class="setting-label">
+										<div class="setting-title">Change Password</div>
+										<div class="setting-desc">Update your password</div>
+									</div>
+									<button class="btn btn-sm">Change</button>
+								</div>
+								<div class="setting-item-button">
+									<div class="setting-label">
+										<div class="setting-title">Clear Data</div>
+										<div class="setting-desc">Clear cache and temporary data</div>
+									</div>
+									<button class="btn btn-sm">Clear</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Danger Zone -->
+						<div class="panel settings-panel danger-zone">
+							<div class="panel-header">
+								<h3>Danger Zone</h3>
+							</div>
+							<div class="settings-group">
+								<div class="setting-item-button">
+									<div class="setting-label">
+										<div class="setting-title">Delete Account</div>
+										<div class="setting-desc">Permanently delete your account and all data</div>
+									</div>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Save Button -->
+						<div class="settings-actions">
+							<button id="saveSettingsBtn" class="btn">Save Changes</button>
+							<button id="resetSettingsBtn" class="btn">Reset to Default</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Products Page -->
+			<section id="productsPage" class="page">
+				<div class="content">
+					<div class="page-header">
+						<h1>Products</h1>
+						<button id="addProductBtn" class="btn">+ Add Product</button>
+					</div>
+
+					<div class="products-filters">
+						<input type="text" id="productSearch" class="search" placeholder="Search products..." />
+						<select id="productCategory" class="filter-select">
+							<option value="">All Categories</option>
+							<option value="clothing">Clothing</option>
+							<option value="footwear">Footwear</option>
+							<option value="accessories">Accessories</option>
+						</select>
+						<select id="productSort" class="filter-select">
+							<option value="name">Sort by Name</option>
+							<option value="price-low">Price: Low to High</option>
+							<option value="price-high">Price: High to Low</option>
+							<option value="rating">Rating</option>
+						</select>
+					</div>
+
+					<div class="products-grid">
+						<!-- T-Shirt Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="tshirt.jpg" alt="T-Shirt" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>T-Shirt</h3>
+								<p class="product-desc">Comfortable cotton t-shirt</p>
+								<div class="product-rating">
+									<span class="stars">★★★★☆</span>
+									<span class="rating-text">(128 reviews)</span>
+								</div>
+								<div class="product-price">$25.99</div>
+								<div class="product-stock">Stock: <strong>34 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Pants Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="pants.jpg" alt="Pants" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Pants</h3>
+								<p class="product-desc">Stylish denim pants</p>
+								<div class="product-rating">
+									<span class="stars">★★★★★</span>
+									<span class="rating-text">(95 reviews)</span>
+								</div>
+								<div class="product-price">$49.99</div>
+								<div class="product-stock">Stock: <strong>42 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Shoes Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="shoes.jpg" alt="Shoes" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Shoes</h3>
+								<p class="product-desc">Athletic running shoes</p>
+								<div class="product-rating">
+									<span class="stars">★★★★☆</span>
+									<span class="rating-text">(156 reviews)</span>
+								</div>
+								<div class="product-price">$79.99</div>
+								<div class="product-stock">Stock: <strong>32 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Jacket Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="jacket.jpg" alt="Jacket" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Jacket</h3>
+								<p class="product-desc">Winter warm jacket</p>
+								<div class="product-rating">
+									<span class="stars">★★★★★</span>
+									<span class="rating-text">(87 reviews)</span>
+								</div>
+								<div class="product-price">$99.99</div>
+								<div class="product-stock">Stock: <strong>81 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Dress Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="dress.jpg" alt="Dress" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Dress</h3>
+								<p class="product-desc">Elegant evening dress</p>
+								<div class="product-rating">
+									<span class="stars">★★★★★</span>
+									<span class="rating-text">(112 reviews)</span>
+								</div>
+								<div class="product-price">$89.99</div>
+								<div class="product-stock">Stock: <strong>72 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Socks Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="socks.jpg" alt="Socks" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Socks</h3>
+								<p class="product-desc">Comfortable cotton socks</p>
+								<div class="product-rating">
+									<span class="stars">★★★☆☆</span>
+									<span class="rating-text">(64 reviews)</span>
+								</div>
+								<div class="product-price">$9.99</div>
+								<div class="product-stock">Stock: <strong>26 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Hat Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="hat.jpg" alt="Hat" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Hat</h3>
+								<p class="product-desc">Classic baseball cap</p>
+								<div class="product-rating">
+									<span class="stars">★★★★☆</span>
+									<span class="rating-text">(73 reviews)</span>
+								</div>
+								<div class="product-price">$19.99</div>
+								<div class="product-stock">Stock: <strong>55 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Shorts Product -->
+						<div class="product-card">
+							<div class="product-image" role="button" tabindex="0">
+								<img src="shorts.jpg" alt="Shorts" class="product-img" />
+							</div>
+							<div class="product-info">
+								<h3>Shorts</h3>
+								<p class="product-desc">Summer casual shorts</p>
+								<div class="product-rating">
+									<span class="stars">★★★★☆</span>
+									<span class="rating-text">(81 reviews)</span>
+								</div>
+								<div class="product-price">$34.99</div>
+								<div class="product-stock">Stock: <strong>38 items</strong></div>
+								<div class="product-actions">
+									<button class="btn btn-sm">Edit</button>
+									<button class="btn btn-sm btn-danger">Delete</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+
+	<!-- Notification Modal -->
+	<div id="notifModal" class="modal" style="display: none;">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3>Notifications</h3>
+				<button id="closeNotifModal" class="modal-close">✕</button>
+			</div>
+			<div id="notifList" class="modal-body"></div>
+		</div>
+	</div>
+
+	<!-- Product Image Viewer Modal -->
+	<div id="imageViewerModal" class="image-viewer-modal" style="display: none;">
+		<div class="image-viewer-content">
+			<button id="closeImageViewer" class="image-viewer-close">✕</button>
+			<img id="viewerImage" src="" alt="Product" class="viewer-image" />
+			<div id="imageAlt" class="image-alt-text"></div>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
